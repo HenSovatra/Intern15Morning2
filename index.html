@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Menu Bar</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: Arial, sans-serif;
+			color: #172033;
+			background: #f4f6fb;
+		}
+		.menu-bar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1.5rem;
+			padding: 0.9rem clamp(1rem, 5vw, 4rem);
+			background: #fff;
+			box-shadow: 0 2px 12px rgb(23 32 51 / 8%);
+		}
+		.brand {
+			color: #3157d5;
+			font-size: 1.2rem;
+			font-weight: 700;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+		.menu-links {
+			display: flex;
+			align-items: center;
+			gap: 0.35rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+		.menu-links a {
+			display: block;
+			padding: 0.65rem 0.9rem;
+			border-radius: 0.5rem;
+			color: #4a5568;
+			font-size: 0.95rem;
+			text-decoration: none;
+			transition: background 150ms ease, color 150ms ease;
+		}
+		.menu-links a:hover,
+		.menu-links a:focus-visible,
+		.menu-links a[aria-current="page"] {
+			color: #3157d5;
+			background: #eef1ff;
+			outline: none;
+		}
+		.menu-toggle {
+			display: none;
+			padding: 0.55rem 0.75rem;
+			border: 1px solid #d9deea;
+			border-radius: 0.5rem;
+			color: #172033;
+			background: #fff;
+			font: inherit;
+			cursor: pointer;
+		}
+		@media (max-width: 640px) {
+			.menu-bar { flex-wrap: wrap; }
+			.menu-toggle { display: block; }
+			.menu-links {
+				display: none;
+				flex-basis: 100%;
+				align-items: stretch;
+				flex-direction: column;
+				gap: 0.15rem;
+			}
+			.menu-links.is-open { display: flex; }
+			.menu-links a { padding: 0.75rem; }
+		}
+	</style>
+</head>
+<body>
+	<nav class="menu-bar" aria-label="Main navigation">
+		<a class="brand" href="#home">Northstar</a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links">Menu</button>
+		<ul class="menu-links" id="menu-links">
+			<li><a href="#home" aria-current="page">Home</a></li>
+			<li><a href="#about">About</a></li>
+			<li><a href="#services">Services</a></li>
+			<li><a href="#contact">Contact</a></li>
+		</ul>
+	</nav>
+	<script>
+		const toggle = document.querySelector('.menu-toggle');
+		const links = document.querySelector('.menu-links');
+		toggle.addEventListener('click', () => {
+			const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+			toggle.setAttribute('aria-expanded', String(!isOpen));
+			links.classList.toggle('is-open', !isOpen);
+		});
+	</script>
+</body>
+</html>
